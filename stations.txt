@@ -1,0 +1,47 @@
+# STATION LIST FOR THE FM RECEIVER
+# Edit this file with any text editor (Notepad will do), save it, and run the receiver again.
+# One station per line:   frequency in MHz, a space, name, comma, transmitter site (optional)
+# Example:                98.8  My Local Station, Church Hill
+# Lines that begin with # are ignored.
+
+# Frequency tuned when the receiver starts (MHz):
+start = 101.4
+
+# De-emphasis in microseconds: 75 in the Americas and South Korea, 50 nearly everywhere else:
+deemphasis = 50
+
+# Auckland, New Zealand
+88.6  Mai FM, Sky Tower
+88.9  More FM Rodney, Moirs Hill
+89.4  Newstalk ZB, Sky Tower
+90.2  The Rock, Sky Tower
+90.6  FM90.6 NZ Chinese Radio, Waiheke Island
+91.0  ZM, Sky Tower
+91.8  More FM Auckland, Sky Tower
+92.6  RNZ Concert, Sky Tower
+92.9  The Sound, Moirs Hill
+93.4  The Breeze, Sky Tower
+93.8  The Sound, Sky Tower
+94.2  The Edge, Sky Tower
+94.6  Aotea FM, Great Barrier Island
+95.0  bFM, Sky Tower
+95.8  Flava, Sky Tower
+96.6  George FM, Sky Tower
+97.4  The Hits, Sky Tower
+97.8  More FM Rodney, Rodney
+98.2  Coast, Sky Tower
+99.0  Radio Hauraki, Sky Tower
+99.4  Love FM, Waiheke Island
+99.8  Life FM, Sky Tower
+100.1  The Rock, Moirs Hill
+100.6  Breeze Classic, Sky Tower
+101.4  RNZ National, Sky Tower
+102.2  Radio 531pi, Sky Tower
+103.8  Niu FM, Sky Tower
+104.0  Aotea FM, Great Barrier Island
+104.2  Humm FM, Pukekohe Hill
+104.6  Planet FM, Sky Tower
+104.9  The Breeze, Moirs Hill
+105.4  iHeartCountry, Sky Tower
+105.8  Radio Hydra, Piha
+106.2  Channel X, Sky Tower

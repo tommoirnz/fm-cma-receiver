@@ -1,0 +1,10 @@
+.venv/
+.idea/
+__pycache__/
+*.wav
+*.iq
+*.bin
+fm_cma_receiver.py
+fm_cma_receiver_*.py
+fm_cma_test_file.py
+fm_cma_test_file_*.py

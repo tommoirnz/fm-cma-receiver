@@ -18,7 +18,7 @@ No training signal is needed, and no hard limiter is applied to the signal.
 
 GNU Radio has its own CMA, inside the Linear Equalizer and Adaptive Algorithm blocks. This block
 is different: it finds the taps by regularised least squares, afresh every 2 ms, following
-Agee (1986), and it includes the FM demodulator.
+Agee (1986), and it includes the FM demodulator. See the [comparison](#comparison-with-gnu-radios-own-cma).
 
 ## Installation
 
@@ -50,7 +50,7 @@ If radioconda is not found, open `start_radio.bat` in Notepad and put its folder
 |---|---|
 | Multipath correction | On, Off (ordinary receiver), or only what is removed, 10 times louder |
 | Tune, RF gain, Volume | Use enough gain for a clean signal, but not so much that it overloads |
-| Multipath index | Near 0: no echo, or only noise. Above about 10: an echo is present |
+| Multipath index | Near 0: no echo, or only noise. 10 to 20: slight. Above about 30: a definite echo |
 | Change made to the sound | Size of the removed part, in dB relative to the sound |
 | Computing load | Must stay below about 70%. Letters `O` in the message window mean lost samples |
 | Extra path, SCAM | Distance between nulls for an assumed echo path |
@@ -103,13 +103,39 @@ dongle at a carrier-to-noise ratio of about 15 dB.
 With no artificial echo, the sound with CMA matched the sound without it to 50 dB and 36 dB on the
 two recordings.
 
+## Comparison with GNU Radio's own CMA
+
+Signal to distortion or noise in dB, after de-emphasis. The echoes are artificial, added to recording 2,
+with 1500 m extra path. GNU Radio's Linear Equalizer with the CMA algorithm (32 taps, 1 sample per
+symbol) was given the best of six step sizes, from 0.0001 to 0.03, separately for each test.
+These tests used a 7 s section of the recording, so the figures differ a little from those above.
+
+| Test | No CMA | GNU Radio's CMA, best step | This block |
+|---|---|---|---|
+| Echo 0.99, 0.2 nulls per second | 6.1 | 17.2 | **26.1** |
+| Echo 0.99, 1 null per second | 6.2 | 14.9 | **26.4** |
+| Echo 0.99, 9 nulls per second | 6.0 | 12.0 | **16.3** |
+| Echo 0.70, not moving | 17.4 | 34.2 | **37.1** |
+| Echo 0.70, 9 nulls per second | 12.5 | 20.2 | **31.3** |
+| Simulated weak station, no echo, carrier to noise 6 dB | 19.4 | **23.8** | 21.5 |
+
+Over 14 echo tests on the two recordings, this block was better by 1.6 to 11.5 dB. GNU Radio's CMA
+corrects its taps a little at each sample, so its step size is a compromise between following a moving
+echo and adding noise. This block solves for the taps every 2 ms and has no step size.
+
+Some cautions: GNU Radio's equaliser is meant for digital signals, not FM; this block was tuned partly on
+the same two recordings; and GNU Radio's uses less computing.
+
 ## Limitations
 
 - Output is mono. There is no stereo or RDS decoder.
 - The echoes in these results are artificial. It has not been measured in a moving car.
 - When the echo is almost as strong as the direct signal, short bursts of noise remain. They grow
   as the echo moves faster.
-- CMA cannot improve a signal that is simply weak.
+- On a weak signal without an echo, CMA helps only when the noise is bad enough to cause clicks. In
+  simulation, audio signal to noise rose from 5.8 to 13.3 dB at a carrier-to-noise ratio of 4 dB, and
+  from 12.9 to 16.2 dB at 6 dB. From 8 dB upwards it made little difference, and it slightly lowers
+  the highest frequencies.
 
 ## Files
 

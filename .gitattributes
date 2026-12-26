@@ -1,0 +1,2 @@
+# Windows start-up files need Windows line endings, also in "Download ZIP"
+*.bat text eol=crlf

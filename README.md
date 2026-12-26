@@ -40,6 +40,12 @@ the correction on and off.
 
 Open `fm_cma_receiver.grc` in GNU Radio Companion and press Run.
 
+**On Windows, from a desktop icon:** with radioconda installed, double-click `make_desktop_icon.bat`
+once. It puts an *FM Radio* icon on the desktop that starts the receiver without the radioconda
+prompt or GNU Radio Companion. You can also double-click `start_radio.bat` directly. A black window
+stays open while the radio runs; it shows any messages. If you move the folder, make the icon again.
+If radioconda is not found, open `start_radio.bat` in Notepad and put its folder after `RC=`.
+
 | Control | Meaning |
 |---|---|
 | Multipath correction | On, Off (ordinary receiver), or only what is removed, 10 times louder |
@@ -48,6 +54,9 @@ Open `fm_cma_receiver.grc` in GNU Radio Companion and press Run.
 | Change made to the sound | Size of the removed part, in dB relative to the sound |
 | Computing load | Must stay below about 70%. Letters `O` in the message window mean lost samples |
 | Extra path, SCAM | Distance between nulls for an assumed echo path |
+
+While it runs, the receiver records what you hear in `live_sound.wav`, about 6 MB a minute. Each run
+replaces the last recording. To stop it, disable the Wav File Sink block in GNU Radio Companion.
 
 ## Use your own stations
 
@@ -110,10 +119,12 @@ two recordings.
 | `fm_cma_test_file.grc` | The same, for a recorded file |
 | `stations.txt` | Your station list and de-emphasis: edit this |
 | `fm_cma.py` | The CMA block |
+| `start_radio.bat`, `make_desktop_icon.bat`, `radio.ico` | Windows: start the receiver from a desktop icon |
 | `make_test_iq.py` | Makes the simulated station |
 | `self_check.py` | Tests CMA on your computer, without the GNU Radio window |
 | `offline_test.py` | Tests CMA on a recording of a real station |
 | `scan_stations.py` | Compares the signal quality of the listed stations (needs `rtl_sdr`) |
+| `scan_stations.bat` | Windows: runs `scan_stations.py` with a double-click. Close the radio first |
 | `echo_maker.py`, `quality_meter.py`, `fm_info.py` | Copies of the other blocks inside the flowgraphs |
 
 **To use the block in your own flowgraph**, add a *Python Block* and paste in `fm_cma.py`. Its input
